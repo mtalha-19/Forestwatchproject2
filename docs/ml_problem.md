@@ -86,3 +86,12 @@ and Person 3 as a zip in the team chat, not through Git (the folder is git-ignor
 | Train / test shapes | _fill in_ |
 | Positive rate train / test | _fill in_ |
 | `daynight` values | _fill in (e.g. D, N)_ |
+
+## 8. Preprocessing Pipeline (Person 2)
+
+Numeric features are median-imputed and standardized; categorical features are
+imputed with their most frequent value and one-hot encoded. These transformations
+and the classifier are kept together in a scikit-learn Pipeline (`prep`, `model`),
+so cross-validation fits preprocessing only on each training fold. Validation rows
+do not contribute statistics to the fitted transformations, avoiding data leakage.
+Unknown categories at prediction time are ignored by the encoder.
